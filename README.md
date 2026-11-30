@@ -92,6 +92,8 @@ The application must:
 
 Configure tracing in the services that make and receive the service-to-service call (Enrollment Service and Course Service). Tracing in the API Gateway is optional. Exporting traces to an external tracing server (for example, Zipkin) is not required.
 
+**Tracing dependency for Spring Boot 4:** use `org.springframework.boot:spring-boot-starter-zipkin`, as shown in class. It is the Spring Boot 4 starter for Micrometer Tracing with OpenZipkin Brave and includes the Brave bridge and its auto-configuration. In Spring Boot 4, adding `micrometer-tracing-bridge-brave` on its own does not enable tracing, because the auto-configuration is provided by the starter. Set `management.tracing.sampling.probability=1.0` so every request is traced.
+
 ---
 
 ## Task-4: Add Trace and Span Information to Logs
@@ -296,5 +298,5 @@ Span ID        → Identifies an individual operation
 1. The API Gateway accepts the `X-Correlation-ID` header, or generates a correlation ID when it is missing, and forwards it to downstream services.
 2. The Enrollment Service and the Course Service add the received correlation ID to their application logs.
 3. The correlation ID is passed on when the Enrollment Service calls the Course Service.
-4. Micrometer Tracing is added to the participating services (for example, using the tracing starter shown in class) so that logs include trace IDs and span IDs.
+4. Micrometer Tracing is added to the Enrollment and Course services using `spring-boot-starter-zipkin` (the Spring Boot 4 Brave tracing starter shown in class) with a sampling probability, so that logs include trace IDs and span IDs.
 5. The Enrollment Service includes Spring Boot Actuator and exposes the `/actuator/metrics` endpoint.
