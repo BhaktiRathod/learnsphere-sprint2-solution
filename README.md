@@ -297,8 +297,8 @@ Span ID        → Identifies an individual operation
 
 ## Evaluation Criteria
 
-1. The API Gateway accepts the `X-Correlation-ID` header, or generates a correlation ID when it is missing, and forwards it to downstream services.
-2. The Enrollment Service and the Course Service add the received correlation ID to their application logs.
-3. The correlation ID is passed on when the Enrollment Service calls the Course Service.
-4. Micrometer Tracing is added to the Enrollment and Course services using `spring-boot-starter-zipkin` (the Spring Boot 4 Brave tracing starter shown in class) with a sampling probability, so that logs include trace IDs and span IDs.
-5. The Enrollment Service includes Spring Boot Actuator and exposes the `/actuator/metrics` endpoint.
+1. The API Gateway sets an `X-Correlation-ID` header on forwarded requests.
+2. The Enrollment Service passes the `X-Correlation-ID` header to the Course Service.
+3. Micrometer Tracing is added using `spring-boot-starter-zipkin`.
+4. The logging pattern shows the correlation ID, trace ID and span ID.
+5. The Enrollment Service exposes `/actuator/metrics`.
