@@ -94,6 +94,8 @@ Configure tracing in the services that make and receive the service-to-service c
 
 **Tracing dependency for Spring Boot 4:** use `org.springframework.boot:spring-boot-starter-zipkin`, as shown in class. It is the Spring Boot 4 starter for Micrometer Tracing with OpenZipkin Brave and includes the Brave bridge and its auto-configuration. In Spring Boot 4, adding `micrometer-tracing-bridge-brave` on its own does not enable tracing, because the auto-configuration is provided by the starter. Set `management.tracing.sampling.probability=1.0` so every request is traced.
 
+To propagate the trace to the Course Service, build the load-balanced `RestClient` used for the Course Service call with the `ObservationRegistry` (`RestClient.builder().observationRegistry(observationRegistry)`), as shown in class.
+
 ---
 
 ## Task-4: Add Trace and Span Information to Logs
@@ -177,7 +179,7 @@ Send a request that travels through multiple services and verify:
 
 Verify the complete flow using application logs and Spring Boot Actuator.
 
-> **Scope:** These checks are for you to observe the behavior while practicing. Submitting captured logs or Actuator output is not required. Evaluation is based on the code and configuration (see Evaluation Criteria).
+> **Scope:** These checks are for you to observe the behavior while practicing. Submitting captured logs or Actuator output is not required, and integration tests asserting correlation IDs, trace IDs or span IDs are not required. Evaluation is based on the code and configuration (see Evaluation Criteria).
 
 ### Verification Checklist
 
